@@ -1,0 +1,23 @@
+# Build artifacts
+*.o
+*.out
+*.a
+*.so
+
+# Benchmark binaries
+benchmark/pipe_benchmark
+
+# Linux perf
+perf.data
+perf.data.old
+
+# Temporary files
+*.tmp
+*.log
+
+# Editor/IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store

@@ -1,0 +1,1158 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 351  of event 'task-clock:ppp'
+# Event count (approx.): 87750000
+#
+# Children      Self  Command         Shared Object         Symbol                                       
+# ........  ........  ..............  ....................  .............................................
+#
+    84.62%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] entry_SYSCALL_64
+            |
+            ---entry_SYSCALL_64
+               do_syscall_64
+               |          
+               |--48.72%--ksys_read
+               |          |          
+               |          |--48.15%--vfs_read
+               |          |          |          
+               |          |          |--47.58%--pipe_read
+               |          |          |          |          
+               |          |          |          |--31.91%--_raw_spin_unlock_irqrestore
+               |          |          |          |          |          
+               |          |          |          |           --1.14%--asm_sysvec_apic_timer_interrupt
+               |          |          |          |                     sysvec_apic_timer_interrupt
+               |          |          |          |                     __irq_exit_rcu
+               |          |          |          |                     handle_softirqs
+               |          |          |          |                     |          
+               |          |          |          |                      --0.57%--tmigr_handle_remote
+               |          |          |          |                                timer_expire_remote
+               |          |          |          |                                __run_timers
+               |          |          |          |                                call_timer_fn
+               |          |          |          |                                _raw_spin_unlock_irqrestore
+               |          |          |          |          
+               |          |          |          |--3.70%--schedule
+               |          |          |          |          __schedule
+               |          |          |          |          finish_task_switch.isra.0
+               |          |          |          |          
+               |          |          |          |--3.13%--__folio_put
+               |          |          |          |          |          
+               |          |          |          |           --2.85%--__mem_cgroup_uncharge
+               |          |          |          |                     |          
+               |          |          |          |                     |--1.99%--uncharge_folio
+               |          |          |          |                     |          |          
+               |          |          |          |                     |           --1.14%--__rcu_read_lock
+               |          |          |          |                     |          
+               |          |          |          |                      --0.85%--uncharge_batch
+               |          |          |          |                                |          
+               |          |          |          |                                 --0.57%--page_counter_uncharge
+               |          |          |          |          
+               |          |          |          |--2.85%--free_unref_page
+               |          |          |          |          |          
+               |          |          |          |          |--1.42%--_raw_spin_unlock
+               |          |          |          |          |          
+               |          |          |          |           --0.57%--free_unref_page_commit
+               |          |          |          |                     _raw_spin_unlock_irqrestore
+               |          |          |          |          
+               |          |          |          |--2.28%--__mutex_lock.constprop.0
+               |          |          |          |          mutex_spin_on_owner
+               |          |          |          |          
+               |          |          |          |--1.71%--copy_page_to_iter
+               |          |          |          |          _copy_to_iter
+               |          |          |          |          rep_movs_alternative
+               |          |          |          |          
+               |          |          |          |--0.85%--anon_pipe_buf_release
+               |          |          |          |          
+               |          |          |           --0.57%--srso_alias_return_thunk
+               |          |          |          
+               |          |           --0.57%--rw_verify_area
+               |          |          
+               |           --0.57%--fdget_pos
+               |          
+               |--34.76%--ksys_write
+               |          |          
+               |           --34.47%--vfs_write
+               |                     |          
+               |                     |--33.62%--pipe_write
+               |                     |          |          
+               |                     |          |--22.22%--schedule
+               |                     |          |          __schedule
+               |                     |          |          |          
+               |                     |          |           --21.65%--finish_task_switch.isra.0
+               |                     |          |          
+               |                     |          |--4.27%--_raw_spin_unlock_irqrestore
+               |                     |          |          
+               |                     |          |--3.13%--__mutex_lock.constprop.0
+               |                     |          |          mutex_spin_on_owner
+               |                     |          |          
+               |                     |           --3.13%--alloc_pages_mpol_noprof
+               |                     |                     __alloc_pages_noprof
+               |                     |                     |          
+               |                     |                     |--1.99%--get_page_from_freelist
+               |                     |                     |          |          
+               |                     |                     |          |--1.14%--prep_new_page
+               |                     |                     |          |          clear_page_rep
+               |                     |                     |          |          
+               |                     |                     |           --0.85%--__rmqueue_pcplist
+               |                     |                     |                     _raw_spin_unlock_irqrestore
+               |                     |                     |          
+               |                     |                      --1.14%--__memcg_kmem_charge_page
+               |                     |          
+               |                      --0.57%--file_tty_write.isra.0
+               |          
+                --0.85%--vm_mmap_pgoff
+                          do_mmap
+                          __mmap_region
+                          |          
+                           --0.57%--mas_store_prealloc
+                                     mas_wr_bnode
+                                     mast_fill_bnode
+                                     mas_leaf_max_gap
+
+    84.62%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] do_syscall_64
+            |
+            ---do_syscall_64
+               |          
+               |--48.72%--ksys_read
+               |          |          
+               |          |--48.15%--vfs_read
+               |          |          |          
+               |          |          |--47.58%--pipe_read
+               |          |          |          |          
+               |          |          |          |--31.91%--_raw_spin_unlock_irqrestore
+               |          |          |          |          |          
+               |          |          |          |           --1.14%--asm_sysvec_apic_timer_interrupt
+               |          |          |          |                     sysvec_apic_timer_interrupt
+               |          |          |          |                     __irq_exit_rcu
+               |          |          |          |                     handle_softirqs
+               |          |          |          |                     |          
+               |          |          |          |                      --0.57%--tmigr_handle_remote
+               |          |          |          |                                timer_expire_remote
+               |          |          |          |                                __run_timers
+               |          |          |          |                                call_timer_fn
+               |          |          |          |                                _raw_spin_unlock_irqrestore
+               |          |          |          |          
+               |          |          |          |--3.70%--schedule
+               |          |          |          |          __schedule
+               |          |          |          |          finish_task_switch.isra.0
+               |          |          |          |          
+               |          |          |          |--3.13%--__folio_put
+               |          |          |          |          |          
+               |          |          |          |           --2.85%--__mem_cgroup_uncharge
+               |          |          |          |                     |          
+               |          |          |          |                     |--1.99%--uncharge_folio
+               |          |          |          |                     |          |          
+               |          |          |          |                     |           --1.14%--__rcu_read_lock
+               |          |          |          |                     |          
+               |          |          |          |                      --0.85%--uncharge_batch
+               |          |          |          |                                |          
+               |          |          |          |                                 --0.57%--page_counter_uncharge
+               |          |          |          |          
+               |          |          |          |--2.85%--free_unref_page
+               |          |          |          |          |          
+               |          |          |          |          |--1.42%--_raw_spin_unlock
+               |          |          |          |          |          
+               |          |          |          |           --0.57%--free_unref_page_commit
+               |          |          |          |                     _raw_spin_unlock_irqrestore
+               |          |          |          |          
+               |          |          |          |--2.28%--__mutex_lock.constprop.0
+               |          |          |          |          mutex_spin_on_owner
+               |          |          |          |          
+               |          |          |          |--1.71%--copy_page_to_iter
+               |          |          |          |          _copy_to_iter
+               |          |          |          |          rep_movs_alternative
+               |          |          |          |          
+               |          |          |          |--0.85%--anon_pipe_buf_release
+               |          |          |          |          
+               |          |          |           --0.57%--srso_alias_return_thunk
+               |          |          |          
+               |          |           --0.57%--rw_verify_area
+               |          |          
+               |           --0.57%--fdget_pos
+               |          
+               |--34.76%--ksys_write
+               |          |          
+               |           --34.47%--vfs_write
+               |                     |          
+               |                     |--33.62%--pipe_write
+               |                     |          |          
+               |                     |          |--22.22%--schedule
+               |                     |          |          __schedule
+               |                     |          |          |          
+               |                     |          |           --21.65%--finish_task_switch.isra.0
+               |                     |          |          
+               |                     |          |--4.27%--_raw_spin_unlock_irqrestore
+               |                     |          |          
+               |                     |          |--3.13%--__mutex_lock.constprop.0
+               |                     |          |          mutex_spin_on_owner
+               |                     |          |          
+               |                     |           --3.13%--alloc_pages_mpol_noprof
+               |                     |                     __alloc_pages_noprof
+               |                     |                     |          
+               |                     |                     |--1.99%--get_page_from_freelist
+               |                     |                     |          |          
+               |                     |                     |          |--1.14%--prep_new_page
+               |                     |                     |          |          clear_page_rep
+               |                     |                     |          |          
+               |                     |                     |           --0.85%--__rmqueue_pcplist
+               |                     |                     |                     _raw_spin_unlock_irqrestore
+               |                     |                     |          
+               |                     |                      --1.14%--__memcg_kmem_charge_page
+               |                     |          
+               |                      --0.57%--file_tty_write.isra.0
+               |          
+                --0.85%--vm_mmap_pgoff
+                          do_mmap
+                          __mmap_region
+                          |          
+                           --0.57%--mas_store_prealloc
+                                     mas_wr_bnode
+                                     mast_fill_bnode
+                                     mas_leaf_max_gap
+
+    84.05%     0.00%  pipe_benchmark  libc.so.6             [.] 0x00007f220bc02687
+            |
+            ---0x7f220bc02687
+               |          
+                --83.48%--entry_SYSCALL_64
+                          do_syscall_64
+                          |          
+                          |--48.72%--ksys_read
+                          |          |          
+                          |          |--48.15%--vfs_read
+                          |          |          |          
+                          |          |          |--47.58%--pipe_read
+                          |          |          |          |          
+                          |          |          |          |--31.91%--_raw_spin_unlock_irqrestore
+                          |          |          |          |          |          
+                          |          |          |          |           --1.14%--asm_sysvec_apic_timer_interrupt
+                          |          |          |          |                     sysvec_apic_timer_interrupt
+                          |          |          |          |                     __irq_exit_rcu
+                          |          |          |          |                     handle_softirqs
+                          |          |          |          |                     |          
+                          |          |          |          |                      --0.57%--tmigr_handle_remote
+                          |          |          |          |                                timer_expire_remote
+                          |          |          |          |                                __run_timers
+                          |          |          |          |                                call_timer_fn
+                          |          |          |          |                                _raw_spin_unlock_irqrestore
+                          |          |          |          |          
+                          |          |          |          |--3.70%--schedule
+                          |          |          |          |          __schedule
+                          |          |          |          |          finish_task_switch.isra.0
+                          |          |          |          |          
+                          |          |          |          |--3.13%--__folio_put
+                          |          |          |          |          |          
+                          |          |          |          |           --2.85%--__mem_cgroup_uncharge
+                          |          |          |          |                     |          
+                          |          |          |          |                     |--1.99%--uncharge_folio
+                          |          |          |          |                     |          |          
+                          |          |          |          |                     |           --1.14%--__rcu_read_lock
+                          |          |          |          |                     |          
+                          |          |          |          |                      --0.85%--uncharge_batch
+                          |          |          |          |                                |          
+                          |          |          |          |                                 --0.57%--page_counter_uncharge
+                          |          |          |          |          
+                          |          |          |          |--2.85%--free_unref_page
+                          |          |          |          |          |          
+                          |          |          |          |          |--1.42%--_raw_spin_unlock
+                          |          |          |          |          |          
+                          |          |          |          |           --0.57%--free_unref_page_commit
+                          |          |          |          |                     _raw_spin_unlock_irqrestore
+                          |          |          |          |          
+                          |          |          |          |--2.28%--__mutex_lock.constprop.0
+                          |          |          |          |          mutex_spin_on_owner
+                          |          |          |          |          
+                          |          |          |          |--1.71%--copy_page_to_iter
+                          |          |          |          |          _copy_to_iter
+                          |          |          |          |          rep_movs_alternative
+                          |          |          |          |          
+                          |          |          |          |--0.85%--anon_pipe_buf_release
+                          |          |          |          |          
+                          |          |          |           --0.57%--srso_alias_return_thunk
+                          |          |          |          
+                          |          |           --0.57%--rw_verify_area
+                          |          |          
+                          |           --0.57%--fdget_pos
+                          |          
+                           --34.76%--ksys_write
+                                     |          
+                                      --34.47%--vfs_write
+                                                |          
+                                                |--33.62%--pipe_write
+                                                |          |          
+                                                |          |--22.22%--schedule
+                                                |          |          __schedule
+                                                |          |          |          
+                                                |          |           --21.65%--finish_task_switch.isra.0
+                                                |          |          
+                                                |          |--4.27%--_raw_spin_unlock_irqrestore
+                                                |          |          
+                                                |          |--3.13%--__mutex_lock.constprop.0
+                                                |          |          mutex_spin_on_owner
+                                                |          |          
+                                                |           --3.13%--alloc_pages_mpol_noprof
+                                                |                     __alloc_pages_noprof
+                                                |                     |          
+                                                |                     |--1.99%--get_page_from_freelist
+                                                |                     |          |          
+                                                |                     |          |--1.14%--prep_new_page
+                                                |                     |          |          clear_page_rep
+                                                |                     |          |          
+                                                |                     |           --0.85%--__rmqueue_pcplist
+                                                |                     |                     _raw_spin_unlock_irqrestore
+                                                |                     |          
+                                                |                      --1.14%--__memcg_kmem_charge_page
+                                                |          
+                                                 --0.57%--file_tty_write.isra.0
+
+    48.72%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] ksys_read
+            |
+            ---ksys_read
+               |          
+               |--48.15%--vfs_read
+               |          |          
+               |          |--47.58%--pipe_read
+               |          |          |          
+               |          |          |--31.91%--_raw_spin_unlock_irqrestore
+               |          |          |          |          
+               |          |          |           --1.14%--asm_sysvec_apic_timer_interrupt
+               |          |          |                     sysvec_apic_timer_interrupt
+               |          |          |                     __irq_exit_rcu
+               |          |          |                     handle_softirqs
+               |          |          |                     |          
+               |          |          |                      --0.57%--tmigr_handle_remote
+               |          |          |                                timer_expire_remote
+               |          |          |                                __run_timers
+               |          |          |                                call_timer_fn
+               |          |          |                                _raw_spin_unlock_irqrestore
+               |          |          |          
+               |          |          |--3.70%--schedule
+               |          |          |          __schedule
+               |          |          |          finish_task_switch.isra.0
+               |          |          |          
+               |          |          |--3.13%--__folio_put
+               |          |          |          |          
+               |          |          |           --2.85%--__mem_cgroup_uncharge
+               |          |          |                     |          
+               |          |          |                     |--1.99%--uncharge_folio
+               |          |          |                     |          |          
+               |          |          |                     |           --1.14%--__rcu_read_lock
+               |          |          |                     |          
+               |          |          |                      --0.85%--uncharge_batch
+               |          |          |                                |          
+               |          |          |                                 --0.57%--page_counter_uncharge
+               |          |          |          
+               |          |          |--2.85%--free_unref_page
+               |          |          |          |          
+               |          |          |          |--1.42%--_raw_spin_unlock
+               |          |          |          |          
+               |          |          |           --0.57%--free_unref_page_commit
+               |          |          |                     _raw_spin_unlock_irqrestore
+               |          |          |          
+               |          |          |--2.28%--__mutex_lock.constprop.0
+               |          |          |          mutex_spin_on_owner
+               |          |          |          
+               |          |          |--1.71%--copy_page_to_iter
+               |          |          |          _copy_to_iter
+               |          |          |          rep_movs_alternative
+               |          |          |          
+               |          |          |--0.85%--anon_pipe_buf_release
+               |          |          |          
+               |          |           --0.57%--srso_alias_return_thunk
+               |          |          
+               |           --0.57%--rw_verify_area
+               |          
+                --0.57%--fdget_pos
+
+    48.15%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] vfs_read
+            |
+            ---vfs_read
+               |          
+               |--47.58%--pipe_read
+               |          |          
+               |          |--31.91%--_raw_spin_unlock_irqrestore
+               |          |          |          
+               |          |           --1.14%--asm_sysvec_apic_timer_interrupt
+               |          |                     sysvec_apic_timer_interrupt
+               |          |                     __irq_exit_rcu
+               |          |                     handle_softirqs
+               |          |                     |          
+               |          |                      --0.57%--tmigr_handle_remote
+               |          |                                timer_expire_remote
+               |          |                                __run_timers
+               |          |                                call_timer_fn
+               |          |                                _raw_spin_unlock_irqrestore
+               |          |          
+               |          |--3.70%--schedule
+               |          |          __schedule
+               |          |          finish_task_switch.isra.0
+               |          |          
+               |          |--3.13%--__folio_put
+               |          |          |          
+               |          |           --2.85%--__mem_cgroup_uncharge
+               |          |                     |          
+               |          |                     |--1.99%--uncharge_folio
+               |          |                     |          |          
+               |          |                     |           --1.14%--__rcu_read_lock
+               |          |                     |          
+               |          |                      --0.85%--uncharge_batch
+               |          |                                |          
+               |          |                                 --0.57%--page_counter_uncharge
+               |          |          
+               |          |--2.85%--free_unref_page
+               |          |          |          
+               |          |          |--1.42%--_raw_spin_unlock
+               |          |          |          
+               |          |           --0.57%--free_unref_page_commit
+               |          |                     _raw_spin_unlock_irqrestore
+               |          |          
+               |          |--2.28%--__mutex_lock.constprop.0
+               |          |          mutex_spin_on_owner
+               |          |          
+               |          |--1.71%--copy_page_to_iter
+               |          |          _copy_to_iter
+               |          |          rep_movs_alternative
+               |          |          
+               |          |--0.85%--anon_pipe_buf_release
+               |          |          
+               |           --0.57%--srso_alias_return_thunk
+               |          
+                --0.57%--rw_verify_area
+
+    47.58%     0.28%  pipe_benchmark  [kernel.kallsyms]     [k] pipe_read
+            |          
+             --47.29%--pipe_read
+                       |          
+                       |--31.91%--_raw_spin_unlock_irqrestore
+                       |          |          
+                       |           --1.14%--asm_sysvec_apic_timer_interrupt
+                       |                     sysvec_apic_timer_interrupt
+                       |                     __irq_exit_rcu
+                       |                     handle_softirqs
+                       |                     |          
+                       |                      --0.57%--tmigr_handle_remote
+                       |                                timer_expire_remote
+                       |                                __run_timers
+                       |                                call_timer_fn
+                       |                                _raw_spin_unlock_irqrestore
+                       |          
+                       |--3.70%--schedule
+                       |          __schedule
+                       |          finish_task_switch.isra.0
+                       |          
+                       |--3.13%--__folio_put
+                       |          |          
+                       |           --2.85%--__mem_cgroup_uncharge
+                       |                     |          
+                       |                     |--1.99%--uncharge_folio
+                       |                     |          |          
+                       |                     |           --1.14%--__rcu_read_lock
+                       |                     |          
+                       |                      --0.85%--uncharge_batch
+                       |                                |          
+                       |                                 --0.57%--page_counter_uncharge
+                       |          
+                       |--2.85%--free_unref_page
+                       |          |          
+                       |          |--1.42%--_raw_spin_unlock
+                       |          |          
+                       |           --0.57%--free_unref_page_commit
+                       |                     _raw_spin_unlock_irqrestore
+                       |          
+                       |--2.28%--__mutex_lock.constprop.0
+                       |          mutex_spin_on_owner
+                       |          
+                       |--1.71%--copy_page_to_iter
+                       |          _copy_to_iter
+                       |          rep_movs_alternative
+                       |          
+                       |--0.85%--anon_pipe_buf_release
+                       |          
+                        --0.57%--srso_alias_return_thunk
+
+    37.61%    37.32%  pipe_benchmark  [kernel.kallsyms]     [k] _raw_spin_unlock_irqrestore
+            |          
+            |--32.19%--0x7f220bc02687
+            |          entry_SYSCALL_64
+            |          do_syscall_64
+            |          ksys_read
+            |          vfs_read
+            |          pipe_read
+            |          |          
+            |          |--31.62%--_raw_spin_unlock_irqrestore
+            |          |          |          
+            |          |           --0.85%--asm_sysvec_apic_timer_interrupt
+            |          |                     sysvec_apic_timer_interrupt
+            |          |                     __irq_exit_rcu
+            |          |                     handle_softirqs
+            |          |                     |          
+            |          |                      --0.57%--tmigr_handle_remote
+            |          |                                timer_expire_remote
+            |          |                                __run_timers
+            |          |                                call_timer_fn
+            |          |                                _raw_spin_unlock_irqrestore
+            |          |          
+            |           --0.57%--free_unref_page
+            |                     free_unref_page_commit
+            |                     _raw_spin_unlock_irqrestore
+            |          
+             --5.13%--0xf0e0d0c0b0a0908
+                       0x7f220bc02687
+                       entry_SYSCALL_64
+                       do_syscall_64
+                       ksys_write
+                       vfs_write
+                       pipe_write
+                       |          
+                       |--4.27%--_raw_spin_unlock_irqrestore
+                       |          
+                        --0.85%--alloc_pages_mpol_noprof
+                                  __alloc_pages_noprof
+                                  get_page_from_freelist
+                                  __rmqueue_pcplist
+                                  _raw_spin_unlock_irqrestore
+
+    34.76%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] ksys_write
+            |
+            ---ksys_write
+               |          
+                --34.47%--vfs_write
+                          |          
+                          |--33.62%--pipe_write
+                          |          |          
+                          |          |--22.22%--schedule
+                          |          |          __schedule
+                          |          |          |          
+                          |          |           --21.65%--finish_task_switch.isra.0
+                          |          |          
+                          |          |--4.27%--_raw_spin_unlock_irqrestore
+                          |          |          
+                          |          |--3.13%--__mutex_lock.constprop.0
+                          |          |          mutex_spin_on_owner
+                          |          |          
+                          |           --3.13%--alloc_pages_mpol_noprof
+                          |                     __alloc_pages_noprof
+                          |                     |          
+                          |                     |--1.99%--get_page_from_freelist
+                          |                     |          |          
+                          |                     |          |--1.14%--prep_new_page
+                          |                     |          |          clear_page_rep
+                          |                     |          |          
+                          |                     |           --0.85%--__rmqueue_pcplist
+                          |                     |                     _raw_spin_unlock_irqrestore
+                          |                     |          
+                          |                      --1.14%--__memcg_kmem_charge_page
+                          |          
+                           --0.57%--file_tty_write.isra.0
+
+    34.47%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] vfs_write
+            |
+            ---vfs_write
+               |          
+               |--33.62%--pipe_write
+               |          |          
+               |          |--22.22%--schedule
+               |          |          __schedule
+               |          |          |          
+               |          |           --21.65%--finish_task_switch.isra.0
+               |          |          
+               |          |--4.27%--_raw_spin_unlock_irqrestore
+               |          |          
+               |          |--3.13%--__mutex_lock.constprop.0
+               |          |          mutex_spin_on_owner
+               |          |          
+               |           --3.13%--alloc_pages_mpol_noprof
+               |                     __alloc_pages_noprof
+               |                     |          
+               |                     |--1.99%--get_page_from_freelist
+               |                     |          |          
+               |                     |          |--1.14%--prep_new_page
+               |                     |          |          clear_page_rep
+               |                     |          |          
+               |                     |           --0.85%--__rmqueue_pcplist
+               |                     |                     _raw_spin_unlock_irqrestore
+               |                     |          
+               |                      --1.14%--__memcg_kmem_charge_page
+               |          
+                --0.57%--file_tty_write.isra.0
+
+    34.19%     0.00%  pipe_benchmark  [unknown]             [k] 0x0f0e0d0c0b0a0908
+            |
+            ---0xf0e0d0c0b0a0908
+               0x7f220bc02687
+               entry_SYSCALL_64
+               do_syscall_64
+               ksys_write
+               |          
+                --33.90%--vfs_write
+                          |          
+                           --33.62%--pipe_write
+                                     |          
+                                     |--22.22%--schedule
+                                     |          __schedule
+                                     |          |          
+                                     |           --21.65%--finish_task_switch.isra.0
+                                     |          
+                                     |--4.27%--_raw_spin_unlock_irqrestore
+                                     |          
+                                     |--3.13%--__mutex_lock.constprop.0
+                                     |          mutex_spin_on_owner
+                                     |          
+                                      --3.13%--alloc_pages_mpol_noprof
+                                                __alloc_pages_noprof
+                                                |          
+                                                |--1.99%--get_page_from_freelist
+                                                |          |          
+                                                |          |--1.14%--prep_new_page
+                                                |          |          clear_page_rep
+                                                |          |          
+                                                |           --0.85%--__rmqueue_pcplist
+                                                |                     _raw_spin_unlock_irqrestore
+                                                |          
+                                                 --1.14%--__memcg_kmem_charge_page
+
+    33.62%     0.57%  pipe_benchmark  [kernel.kallsyms]     [k] pipe_write
+            |          
+            |--33.05%--pipe_write
+            |          |          
+            |          |--22.22%--schedule
+            |          |          __schedule
+            |          |          |          
+            |          |           --21.65%--finish_task_switch.isra.0
+            |          |          
+            |          |--4.27%--_raw_spin_unlock_irqrestore
+            |          |          
+            |          |--3.13%--__mutex_lock.constprop.0
+            |          |          mutex_spin_on_owner
+            |          |          
+            |           --3.13%--alloc_pages_mpol_noprof
+            |                     __alloc_pages_noprof
+            |                     |          
+            |                     |--1.99%--get_page_from_freelist
+            |                     |          |          
+            |                     |          |--1.14%--prep_new_page
+            |                     |          |          clear_page_rep
+            |                     |          |          
+            |                     |           --0.85%--__rmqueue_pcplist
+            |                     |                     _raw_spin_unlock_irqrestore
+            |                     |          
+            |                      --1.14%--__memcg_kmem_charge_page
+            |          
+             --0.57%--0xf0e0d0c0b0a0908
+                       0x7f220bc02687
+                       entry_SYSCALL_64
+                       do_syscall_64
+                       ksys_write
+                       vfs_write
+                       pipe_write
+
+    25.93%     0.57%  pipe_benchmark  [kernel.kallsyms]     [k] __schedule
+            |          
+            |--25.36%--__schedule
+            |          finish_task_switch.isra.0
+            |          
+             --0.57%--0xf0e0d0c0b0a0908
+                       0x7f220bc02687
+                       entry_SYSCALL_64
+                       do_syscall_64
+                       ksys_write
+                       vfs_write
+                       pipe_write
+                       schedule
+                       __schedule
+
+    25.93%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] schedule
+            |
+            ---schedule
+               __schedule
+               |          
+                --25.36%--finish_task_switch.isra.0
+
+    25.36%    25.07%  pipe_benchmark  [kernel.kallsyms]     [k] finish_task_switch.isra.0
+            |          
+            |--21.65%--0xf0e0d0c0b0a0908
+            |          0x7f220bc02687
+            |          entry_SYSCALL_64
+            |          do_syscall_64
+            |          ksys_write
+            |          vfs_write
+            |          pipe_write
+            |          schedule
+            |          __schedule
+            |          finish_task_switch.isra.0
+            |          
+             --3.42%--0x7f220bc02687
+                       entry_SYSCALL_64
+                       do_syscall_64
+                       ksys_read
+                       vfs_read
+                       pipe_read
+                       schedule
+                       __schedule
+                       finish_task_switch.isra.0
+
+    14.81%    14.81%  pipe_benchmark  pipe_benchmark        [.] main
+            |
+            ---main
+
+     5.41%     5.41%  pipe_benchmark  [kernel.kallsyms]     [k] mutex_spin_on_owner
+            |          
+            |--3.13%--0xf0e0d0c0b0a0908
+            |          0x7f220bc02687
+            |          entry_SYSCALL_64
+            |          do_syscall_64
+            |          ksys_write
+            |          vfs_write
+            |          pipe_write
+            |          __mutex_lock.constprop.0
+            |          mutex_spin_on_owner
+            |          
+             --2.28%--0x7f220bc02687
+                       entry_SYSCALL_64
+                       do_syscall_64
+                       ksys_read
+                       vfs_read
+                       pipe_read
+                       __mutex_lock.constprop.0
+                       mutex_spin_on_owner
+
+     5.41%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] __mutex_lock.constprop.0
+            |
+            ---__mutex_lock.constprop.0
+               mutex_spin_on_owner
+
+     3.13%     0.28%  pipe_benchmark  [kernel.kallsyms]     [k] __folio_put
+            |          
+             --2.85%--__folio_put
+                       __mem_cgroup_uncharge
+                       |          
+                       |--1.99%--uncharge_folio
+                       |          |          
+                       |           --1.14%--__rcu_read_lock
+                       |          
+                        --0.85%--uncharge_batch
+                                  |          
+                                   --0.57%--page_counter_uncharge
+
+     3.13%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] alloc_pages_mpol_noprof
+            |
+            ---alloc_pages_mpol_noprof
+               __alloc_pages_noprof
+               |          
+               |--1.99%--get_page_from_freelist
+               |          |          
+               |          |--1.14%--prep_new_page
+               |          |          clear_page_rep
+               |          |          
+               |           --0.85%--__rmqueue_pcplist
+               |                     _raw_spin_unlock_irqrestore
+               |          
+                --1.14%--__memcg_kmem_charge_page
+
+     3.13%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] __alloc_pages_noprof
+            |
+            ---__alloc_pages_noprof
+               |          
+               |--1.99%--get_page_from_freelist
+               |          |          
+               |          |--1.14%--prep_new_page
+               |          |          clear_page_rep
+               |          |          
+               |           --0.85%--__rmqueue_pcplist
+               |                     _raw_spin_unlock_irqrestore
+               |          
+                --1.14%--__memcg_kmem_charge_page
+
+     2.85%     0.85%  pipe_benchmark  [kernel.kallsyms]     [k] free_unref_page
+            |          
+            |--1.99%--free_unref_page
+            |          |          
+            |          |--1.42%--_raw_spin_unlock
+            |          |          
+            |           --0.57%--free_unref_page_commit
+            |                     _raw_spin_unlock_irqrestore
+            |          
+             --0.85%--0x7f220bc02687
+                       entry_SYSCALL_64
+                       do_syscall_64
+                       ksys_read
+                       vfs_read
+                       pipe_read
+                       free_unref_page
+
+     2.85%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] __mem_cgroup_uncharge
+            |
+            ---__mem_cgroup_uncharge
+               |          
+               |--1.99%--uncharge_folio
+               |          |          
+               |           --1.14%--__rcu_read_lock
+               |          
+                --0.85%--uncharge_batch
+                          |          
+                           --0.57%--page_counter_uncharge
+
+     1.99%     1.99%  pipe_benchmark  [kernel.kallsyms]     [k] rep_movs_alternative
+            |          
+             --1.71%--0x7f220bc02687
+                       entry_SYSCALL_64
+                       do_syscall_64
+                       ksys_read
+                       vfs_read
+                       pipe_read
+                       copy_page_to_iter
+                       _copy_to_iter
+                       rep_movs_alternative
+
+     1.99%     0.85%  pipe_benchmark  [kernel.kallsyms]     [k] uncharge_folio
+            |          
+            |--1.14%--uncharge_folio
+            |          __rcu_read_lock
+            |          
+             --0.85%--0x7f220bc02687
+                       entry_SYSCALL_64
+                       do_syscall_64
+                       ksys_read
+                       vfs_read
+                       pipe_read
+                       __folio_put
+                       __mem_cgroup_uncharge
+                       uncharge_folio
+
+     1.99%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] get_page_from_freelist
+            |
+            ---get_page_from_freelist
+               |          
+               |--1.14%--prep_new_page
+               |          clear_page_rep
+               |          
+                --0.85%--__rmqueue_pcplist
+                          _raw_spin_unlock_irqrestore
+
+     1.71%     0.85%  pipe_benchmark  [kernel.kallsyms]     [k] handle_softirqs
+            |          
+            |--0.85%--handle_softirqs
+            |          |          
+            |           --0.57%--tmigr_handle_remote
+            |                     timer_expire_remote
+            |                     __run_timers
+            |                     call_timer_fn
+            |                     _raw_spin_unlock_irqrestore
+            |          
+             --0.57%--0x7f220bc02687
+                       entry_SYSCALL_64
+                       do_syscall_64
+                       ksys_read
+                       vfs_read
+                       pipe_read
+
+     1.71%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] asm_sysvec_apic_timer_interrupt
+            |
+            ---asm_sysvec_apic_timer_interrupt
+               sysvec_apic_timer_interrupt
+               __irq_exit_rcu
+               handle_softirqs
+               |          
+                --0.57%--tmigr_handle_remote
+                          timer_expire_remote
+                          __run_timers
+                          call_timer_fn
+                          _raw_spin_unlock_irqrestore
+
+     1.71%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] sysvec_apic_timer_interrupt
+            |
+            ---sysvec_apic_timer_interrupt
+               __irq_exit_rcu
+               handle_softirqs
+               |          
+                --0.57%--tmigr_handle_remote
+                          timer_expire_remote
+                          __run_timers
+                          call_timer_fn
+                          _raw_spin_unlock_irqrestore
+
+     1.71%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] __irq_exit_rcu
+            |
+            ---__irq_exit_rcu
+               handle_softirqs
+               |          
+                --0.57%--tmigr_handle_remote
+                          timer_expire_remote
+                          __run_timers
+                          call_timer_fn
+                          _raw_spin_unlock_irqrestore
+
+     1.71%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] copy_page_to_iter
+            |
+            ---copy_page_to_iter
+               _copy_to_iter
+               rep_movs_alternative
+
+     1.71%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] _copy_to_iter
+            |
+            ---_copy_to_iter
+               rep_movs_alternative
+
+     1.42%     1.14%  pipe_benchmark  [kernel.kallsyms]     [k] _raw_spin_unlock
+            |          
+             --1.14%--0x7f220bc02687
+                       entry_SYSCALL_64
+                       do_syscall_64
+                       ksys_read
+                       vfs_read
+                       pipe_read
+                       free_unref_page
+                       _raw_spin_unlock
+
+     1.14%     1.14%  pipe_benchmark  [kernel.kallsyms]     [k] __rcu_read_lock
+            |
+            ---0x7f220bc02687
+               entry_SYSCALL_64
+               do_syscall_64
+               ksys_read
+               vfs_read
+               pipe_read
+               __folio_put
+               __mem_cgroup_uncharge
+               uncharge_folio
+               __rcu_read_lock
+
+     1.14%     1.14%  pipe_benchmark  [kernel.kallsyms]     [k] clear_page_rep
+            |
+            ---0xf0e0d0c0b0a0908
+               0x7f220bc02687
+               entry_SYSCALL_64
+               do_syscall_64
+               ksys_write
+               vfs_write
+               pipe_write
+               alloc_pages_mpol_noprof
+               __alloc_pages_noprof
+               get_page_from_freelist
+               prep_new_page
+               clear_page_rep
+
+     1.14%     0.85%  pipe_benchmark  [kernel.kallsyms]     [k] __memcg_kmem_charge_page
+            |          
+             --0.85%--0xf0e0d0c0b0a0908
+                       0x7f220bc02687
+                       entry_SYSCALL_64
+                       do_syscall_64
+                       ksys_write
+                       vfs_write
+                       pipe_write
+                       alloc_pages_mpol_noprof
+                       __alloc_pages_noprof
+                       __memcg_kmem_charge_page
+
+     1.14%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] prep_new_page
+            |
+            ---prep_new_page
+               clear_page_rep
+
+     0.85%     0.28%  pipe_benchmark  [kernel.kallsyms]     [k] uncharge_batch
+            |          
+             --0.57%--uncharge_batch
+                       page_counter_uncharge
+
+     0.85%     0.85%  pipe_benchmark  [kernel.kallsyms]     [k] anon_pipe_buf_release
+            |
+            ---0x7f220bc02687
+               entry_SYSCALL_64
+               do_syscall_64
+               ksys_read
+               vfs_read
+               pipe_read
+               anon_pipe_buf_release
+
+     0.85%     0.85%  pipe_benchmark  [kernel.kallsyms]     [k] fdget_pos
+            |          
+             --0.57%--0x7f220bc02687
+                       entry_SYSCALL_64
+                       do_syscall_64
+                       ksys_read
+                       fdget_pos
+
+     0.85%     0.00%  pipe_benchmark  ld-linux-x86-64.so.2  [.] 0x00007f220bda5012
+            |
+            ---0x7f220bda5012
+               entry_SYSCALL_64
+               do_syscall_64
+               vm_mmap_pgoff
+               do_mmap
+               __mmap_region
+               |          
+                --0.57%--mas_store_prealloc
+                          mas_wr_bnode
+                          mast_fill_bnode
+                          mas_leaf_max_gap
+
+     0.85%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] vm_mmap_pgoff
+            |
+            ---vm_mmap_pgoff
+               do_mmap
+               __mmap_region
+               |          
+                --0.57%--mas_store_prealloc
+                          mas_wr_bnode
+                          mast_fill_bnode
+                          mas_leaf_max_gap
+
+     0.85%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] do_mmap
+            |
+            ---do_mmap
+               __mmap_region
+               |          
+                --0.57%--mas_store_prealloc
+                          mas_wr_bnode
+                          mast_fill_bnode
+                          mas_leaf_max_gap
+
+     0.85%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] __mmap_region
+            |
+            ---__mmap_region
+               |          
+                --0.57%--mas_store_prealloc
+                          mas_wr_bnode
+                          mast_fill_bnode
+                          mas_leaf_max_gap
+
+     0.85%     0.85%  pipe_benchmark  [kernel.kallsyms]     [k] srso_alias_return_thunk
+            |          
+             --0.57%--0x7f220bc02687
+                       entry_SYSCALL_64
+                       do_syscall_64
+                       ksys_read
+                       vfs_read
+                       pipe_read
+                       srso_alias_return_thunk
+
+     0.85%     0.57%  pipe_benchmark  [kernel.kallsyms]     [k] rw_verify_area
+            |          
+             --0.57%--0x7f220bc02687
+                       entry_SYSCALL_64
+                       do_syscall_64
+                       ksys_read
+                       vfs_read
+                       rw_verify_area
+
+     0.85%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] __rmqueue_pcplist
+            |
+            ---__rmqueue_pcplist
+               _raw_spin_unlock_irqrestore
+
+     0.57%     0.57%  pipe_benchmark  [kernel.kallsyms]     [k] page_counter_uncharge
+            |
+            ---0x7f220bc02687
+               entry_SYSCALL_64
+               do_syscall_64
+               ksys_read
+               vfs_read
+               pipe_read
+               __folio_put
+               __mem_cgroup_uncharge
+               uncharge_batch
+               page_counter_uncharge
+
+     0.57%     0.28%  pipe_benchmark  [kernel.kallsyms]     [k] mas_leaf_max_gap
+     0.57%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] mas_store_prealloc
+            |
+            ---mas_store_prealloc
+               mas_wr_bnode
+               mast_fill_bnode
+               mas_leaf_max_gap
+
+     0.57%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] mas_wr_bnode
+            |
+            ---mas_wr_bnode
+               mast_fill_bnode
+               mas_leaf_max_gap
+
+     0.57%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] mast_fill_bnode
+            |
+            ---mast_fill_bnode
+               mas_leaf_max_gap
+
+     0.57%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] file_tty_write.isra.0
+            |
+            ---file_tty_write.isra.0
+
+     0.57%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] tmigr_handle_remote
+            |
+            ---tmigr_handle_remote
+               timer_expire_remote
+               __run_timers
+               call_timer_fn
+               _raw_spin_unlock_irqrestore
+
+     0.57%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] timer_expire_remote
+            |
+            ---timer_expire_remote
+               __run_timers
+               call_timer_fn
+               _raw_spin_unlock_irqrestore
+
+     0.57%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] __run_timers
+            |
+            ---__run_timers
+               call_timer_fn
+               _raw_spin_unlock_irqrestore
+
+     0.57%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] call_timer_fn
+            |
+            ---call_timer_fn
+               _raw_spin_unlock_irqrestore
+
+     0.57%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] free_unref_page_commit
+            |
+            ---free_unref_page_commit
+               _raw_spin_unlock_irqrestore
+
+     0.57%     0.57%  pipe_benchmark  libc.so.6             [.] 0x000000000008f687
+            |
+            ---0x7f220bc02687
+
+     0.57%     0.00%  pipe_benchmark  [unknown]             [k] 0x2068746150207473
+            |
+            ---0x2068746150207473
+               0x7f220bc02687
+               entry_SYSCALL_64
+               do_syscall_64
+               ksys_write
+               vfs_write
+               file_tty_write.isra.0
+
+     0.28%     0.28%  pipe_benchmark  [kernel.kallsyms]     [k] __raw_callee_save___pv_queued_spin_unlock
+     0.28%     0.28%  pipe_benchmark  [kernel.kallsyms]     [k] mutex_unlock
+     0.28%     0.28%  pipe_benchmark  [kernel.kallsyms]     [k] propagate_protected_usage
+     0.28%     0.28%  pipe_benchmark  [kernel.kallsyms]     [k] __rcu_read_unlock
+     0.28%     0.28%  pipe_benchmark  [kernel.kallsyms]     [k] pte_alloc_one
+     0.28%     0.28%  pipe_benchmark  [kernel.kallsyms]     [k] queue_work_on
+     0.28%     0.00%  pipe_benchmark  [unknown]             [k] 0x657069702f6b7261
+     0.28%     0.00%  pipe_benchmark  [unknown]             [k] 0x00007ffd3105125b
+     0.28%     0.28%  pipe_benchmark  [kernel.kallsyms]     [k] __virt_addr_valid
+     0.28%     0.00%  pipe_benchmark  libc.so.6             [.] _Fork
+     0.28%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] __do_sys_clone
+     0.28%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] kernel_clone
+     0.28%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] copy_process
+     0.28%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] n_tty_write
+     0.28%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] security_file_permission
+     0.28%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] apparmor_file_permission
+     0.28%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] copy_page_from_iter
+     0.28%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] copy_page_range
+     0.28%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] pty_write
+     0.28%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] try_charge_memcg
+     0.28%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] __check_object_size
+     0.28%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] __pte_alloc
+     0.28%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] _copy_from_iter
+     0.28%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] aa_file_perm
+     0.28%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] page_counter_try_charge
+     0.28%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] rcu_core
+     0.28%     0.00%  pipe_benchmark  [kernel.kallsyms]     [k] tty_insert_flip_string_and_push_buffer
+
+
+#
+# (Tip: To separate samples by time use perf report --sort time,overhead,sym)
+#
