@@ -1,0 +1,16 @@
+FastPath IPC Baseline
+=====================
+
+Kernel: Linux 6.12.101
+Workload: pipe()
+Total data: 1 GiB
+Chunk size: 64 KiB
+CPU: CPU 0
+Runs: 5
+
+Average throughput: 1589.35 MiB/s
+Minimum throughput: 1519.65 MiB/s
+Maximum throughput: 1656.09 MiB/s
+Spread: 136.44 MiB/s
+
+Correctness: PASS on all runs
