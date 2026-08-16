@@ -1,0 +1,8 @@
+
+===== Fast Path IPC Workload =====
+IPC mechanism : pipe()
+Total data    : 1024.00 MiB
+Chunk size    : 32768 bytes
+Elapsed time  : 0.718889 seconds
+Throughput    : 1424.42 MiB/s
+Correctness   : PASS

@@ -1,0 +1,80 @@
+
+===== Fast Path IPC Workload =====
+IPC mechanism : pipe()
+Total data    : 1024.00 MiB
+Chunk size    : 32768 bytes
+Elapsed time  : 0.751328 seconds
+Throughput    : 1362.92 MiB/s
+Correctness   : PASS
+
+===== Fast Path IPC Workload =====
+IPC mechanism : pipe()
+Total data    : 1024.00 MiB
+Chunk size    : 32768 bytes
+Elapsed time  : 0.856544 seconds
+Throughput    : 1195.50 MiB/s
+Correctness   : PASS
+
+===== Fast Path IPC Workload =====
+IPC mechanism : pipe()
+Total data    : 1024.00 MiB
+Chunk size    : 32768 bytes
+Elapsed time  : 0.758419 seconds
+Throughput    : 1350.18 MiB/s
+Correctness   : PASS
+
+===== Fast Path IPC Workload =====
+IPC mechanism : pipe()
+Total data    : 1024.00 MiB
+Chunk size    : 32768 bytes
+Elapsed time  : 0.797362 seconds
+Throughput    : 1284.23 MiB/s
+Correctness   : PASS
+
+===== Fast Path IPC Workload =====
+IPC mechanism : pipe()
+Total data    : 1024.00 MiB
+Chunk size    : 32768 bytes
+Elapsed time  : 0.765890 seconds
+Throughput    : 1337.01 MiB/s
+Correctness   : PASS
+
+===== Fast Path IPC Workload =====
+IPC mechanism : pipe()
+Total data    : 1024.00 MiB
+Chunk size    : 32768 bytes
+Elapsed time  : 0.789459 seconds
+Throughput    : 1297.09 MiB/s
+Correctness   : PASS
+
+===== Fast Path IPC Workload =====
+IPC mechanism : pipe()
+Total data    : 1024.00 MiB
+Chunk size    : 32768 bytes
+Elapsed time  : 0.762626 seconds
+Throughput    : 1342.73 MiB/s
+Correctness   : PASS
+
+===== Fast Path IPC Workload =====
+IPC mechanism : pipe()
+Total data    : 1024.00 MiB
+Chunk size    : 32768 bytes
+Elapsed time  : 0.766572 seconds
+Throughput    : 1335.82 MiB/s
+Correctness   : PASS
+
+===== Fast Path IPC Workload =====
+IPC mechanism : pipe()
+Total data    : 1024.00 MiB
+Chunk size    : 32768 bytes
+Elapsed time  : 0.795905 seconds
+Throughput    : 1286.59 MiB/s
+Correctness   : PASS
+
+===== Fast Path IPC Workload =====
+IPC mechanism : pipe()
+Total data    : 1024.00 MiB
+Chunk size    : 32768 bytes
+Elapsed time  : 0.717922 seconds
+Throughput    : 1426.34 MiB/s
+Correctness   : PASS
