@@ -1,0 +1,3 @@
+PIPE REGRESSION: PASS
+Rounds     : 10000
+Chunk size : 4096 bytes
