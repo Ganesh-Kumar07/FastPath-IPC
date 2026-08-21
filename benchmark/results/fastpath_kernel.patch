@@ -1,0 +1,99 @@
+--- /tmp/linux-pristine/linux-6.12.101/fs/pipe.c	2026-08-03 14:47:38.000000000 +0530
++++ linux-6.12.101/fs/pipe.c	2026-08-21 07:56:55.719823258 +0530
+@@ -26,6 +26,9 @@
+ #include <linux/memcontrol.h>
+ #include <linux/watch_queue.h>
+ #include <linux/sysctl.h>
++#include <linux/atomic.h>
++#include <linux/debugfs.h>
++#include <linux/seq_file.h>
+ 
+ #include <linux/uaccess.h>
+ #include <asm/ioctls.h>
+@@ -58,6 +61,36 @@
+  */
+ static unsigned long pipe_user_pages_hard;
+ static unsigned long pipe_user_pages_soft = PIPE_DEF_BUFFERS * INR_OPEN_CUR;
++static atomic64_t fastpath_rd_wait_active = ATOMIC64_INIT(0);
++static atomic64_t fastpath_rd_wait_inactive = ATOMIC64_INIT(0);
++static atomic64_t fastpath_wr_wait_active = ATOMIC64_INIT(0);
++static atomic64_t fastpath_wr_wait_inactive = ATOMIC64_INIT(0);
++static int fastpath_pipe_stats_show(struct seq_file *m, void *v)
++{
++	seq_printf(m, "rd_wait_active   %lld\n",
++		   atomic64_read(&fastpath_rd_wait_active));
++	seq_printf(m, "rd_wait_inactive %lld\n",
++		   atomic64_read(&fastpath_rd_wait_inactive));
++	seq_printf(m, "wr_wait_active   %lld\n",
++		   atomic64_read(&fastpath_wr_wait_active));
++	seq_printf(m, "wr_wait_inactive %lld\n",
++		   atomic64_read(&fastpath_wr_wait_inactive));
++
++	return 0;
++}
++
++static int fastpath_pipe_stats_open(struct inode *inode, struct file *file)
++{
++	return single_open(file, fastpath_pipe_stats_show, inode->i_private);
++}
++
++static const struct file_operations fastpath_pipe_stats_fops = {
++	.owner		= THIS_MODULE,
++	.open		= fastpath_pipe_stats_open,
++	.read		= seq_read,
++	.llseek		= seq_lseek,
++	.release	= single_release,
++};
+ 
+ /*
+  * We use head and tail indices that aren't masked off, except at the point of
+@@ -377,8 +410,15 @@
+ 		 * _very_ unlikely case that the pipe was full, but we got
+ 		 * no data.
+ 		 */
+-		if (unlikely(was_full))
+-			wake_up_interruptible_sync_poll(&pipe->wr_wait, EPOLLOUT | EPOLLWRNORM);
++		if (unlikely(was_full)) {
++			if (waitqueue_active(&pipe->wr_wait))
++				atomic64_inc(&fastpath_wr_wait_active);
++			else
++				atomic64_inc(&fastpath_wr_wait_inactive);
++
++			wake_up_interruptible_sync_poll(&pipe->wr_wait,
++							EPOLLOUT | EPOLLWRNORM);
++		}
+ 		kill_fasync(&pipe->fasync_writers, SIGIO, POLL_OUT);
+ 
+ 		/*
+@@ -598,8 +638,20 @@
+ 	 * Epoll nonsensically wants a wakeup whether the pipe
+ 	 * was already empty or not.
+ 	 */
+-	if (was_empty || pipe->poll_usage)
+-		wake_up_interruptible_sync_poll(&pipe->rd_wait, EPOLLIN | EPOLLRDNORM);
++	if (was_empty || pipe->poll_usage) {
++		/*
++		 * FastPath: avoid the wake-up operation when no reader
++		 * is currently waiting. Preserve the normal wake-up path
++		 * whenever an actual waiter exists.
++		 */
++		if (waitqueue_active(&pipe->rd_wait)) {
++			atomic64_inc(&fastpath_rd_wait_active);
++			wake_up_interruptible_poll(&pipe->rd_wait,
++						EPOLLIN | EPOLLRDNORM);
++		} else {
++			atomic64_inc(&fastpath_rd_wait_inactive);
++		}
++	}
+ 	kill_fasync(&pipe->fasync_readers, SIGIO, POLL_IN);
+ 	if (wake_next_writer)
+ 		wake_up_interruptible_sync_poll(&pipe->wr_wait, EPOLLOUT | EPOLLWRNORM);
+@@ -1516,6 +1568,8 @@
+ #ifdef CONFIG_SYSCTL
+ 	register_sysctl_init("fs", fs_pipe_sysctls);
+ #endif
++	debugfs_create_file("fastpath_pipe_stats", 0444, NULL,
++		    NULL, &fastpath_pipe_stats_fops);
+ 	return err;
+ }
+ 
