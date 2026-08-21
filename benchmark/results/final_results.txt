@@ -1,0 +1,42 @@
+FastPath: Linux Kernel IPC Optimization
+=======================================
+
+Kernel baseline:
+6.12.101-fastpath-baseline
+
+Kernel optimized:
+6.12.101-fastpath
+
+Workload:
+IPC mechanism : pipe()
+Total data    : 256 MiB
+Chunk size    : 4096 bytes
+Pipe capacity : 65536 bytes
+CPU           : 2
+Runs          : 20
+
+BASELINE
+Mean   : 557.29 MiB/s
+Min    : 511.58 MiB/s
+Max    : 585.06 MiB/s
+Stddev : 17.98 MiB/s
+
+FASTPATH
+Mean   : 563.94 MiB/s
+Min    : 535.00 MiB/s
+Max    : 589.35 MiB/s
+Stddev : 17.33 MiB/s
+
+IMPROVEMENT
+Absolute : +6.65 MiB/s
+Relative : +1.19%
+
+CORRECTNESS
+Baseline : PASS
+FastPath : PASS
+
+FASTPATH INSTRUMENTATION
+rd_wait_active   : 21859
+rd_wait_inactive : 7911
+wr_wait_active   : 0
+wr_wait_inactive : 0

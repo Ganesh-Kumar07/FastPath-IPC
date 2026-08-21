@@ -1,0 +1,56 @@
+FastPath sync->async reader wakeup experiment
+Kernel: 6.12.101 #6
+Workload: 256 MiB
+Chunk size: 4096 bytes
+Pipe capacity: 65536 bytes
+CPU affinity: CPU 2
+Runs: 20
+
+=== KERNEL ===
+Linux debian-kernel-ipc 6.12.101 #6 SMP PREEMPT_DYNAMIC Thu Aug 20 18:21:18 IST 2026 x86_64 GNU/Linux
+
+=== FASTPATH SOURCE ===
+644-		else
+645-			atomic64_inc(&fastpath_rd_wait_inactive);
+646-
+647:		wake_up_interruptible_poll(&pipe->rd_wait,
+648-						EPOLLIN | EPOLLRDNORM);
+649-	}
+650-	kill_fasync(&pipe->fasync_readers, SIGIO, POLL_IN);
+651-	if (wake_next_writer)
+
+=== WAKEUP COUNTERS ===
+rd_wait_active   77663
+rd_wait_inactive 8197
+wr_wait_active   0
+wr_wait_inactive 0
+
+=== THROUGHPUT VALUES ===
+1 586.22
+2 578.99
+3 574.13
+4 568.42
+5 580.44
+6 570.84
+7 585.09
+8 554.06
+9 575.32
+10 584.36
+11 583.37
+12 587.56
+13 590.94
+14 586.40
+15 583.37
+16 570.43
+17 579.79
+18 579.71
+19 574.66
+20 583.04
+
+=== SUMMARY ===
+Runs: 20
+Mean throughput: 578.86 MiB/s
+Minimum throughput: 554.06 MiB/s
+Maximum throughput: 590.94 MiB/s
+Standard deviation: 8.29 MiB/s
+Correctness: 20/20 PASS

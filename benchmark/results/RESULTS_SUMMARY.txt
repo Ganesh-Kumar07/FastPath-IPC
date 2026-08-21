@@ -1,0 +1,44 @@
+FastPath IPC Experimental Results
+=================================
+
+Kernel instrumentation:
+6.12.101-fastpath
+
+Baseline kernel:
+6.12.101-fastpath-baseline
+
+Workload:
+Total data: 256 MiB
+Chunk size: 4096 bytes
+CPU affinity: CPU 2
+Runs: 20
+
+4 KiB pipe capacity:
+FastPath mean: 529.87 MiB/s
+Baseline mean: 560.12 MiB/s
+Difference: -30.25 MiB/s
+Change: approximately -5.40%
+
+64 KiB pipe capacity:
+FastPath mean: 549.12 MiB/s
+Baseline mean: 557.29 MiB/s
+Difference: -8.17 MiB/s
+Change: approximately -1.47%
+
+Correctness:
+PASS on all reported benchmark runs.
+
+FastPath instrumentation:
+rd_wait_active
+rd_wait_inactive
+wr_wait_active
+wr_wait_inactive
+
+Observed:
+The instrumentation successfully recorded reader waitqueue
+activity during pipe workloads.
+
+Conclusion:
+The current instrumentation demonstrates that pipe wakeup
+behavior can be measured, but the present FastPath implementation
+does not yet demonstrate a throughput improvement over the baseline.
