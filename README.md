@@ -10,6 +10,26 @@ preserving the normal wake-up behavior when a waiter exists.
 
 ---
 
+## Architecture
+
+The FastPath architecture consists of the user-space pipe workload,
+the Linux kernel pipe write path, reader wait-queue detection,
+instrumentation counters, DebugFS visibility, and the benchmark and
+validation framework.
+
+![FastPath IPC Architecture](docs/fastpath-architecture.png)
+
+The optimization is implemented in:
+
+    linux-6.12.101/fs/pipe.c
+
+The key decision is:
+
+    waitqueue_active(&pipe->rd_wait)
+
+When a reader is waiting, the normal wake-up path is preserved.
+When no reader is waiting, unnecessary reader wake-up work is skipped.
+
 ## 1. Problem
 
 Linux pipes are a fundamental IPC mechanism.
