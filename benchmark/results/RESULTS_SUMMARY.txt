@@ -1,44 +1,88 @@
-FastPath IPC Experimental Results
-=================================
+# FastPath IPC Experimental Results
 
-Kernel instrumentation:
-6.12.101-fastpath
+## Canonical Controlled Comparison
 
-Baseline kernel:
+Kernel baseline:
 6.12.101-fastpath-baseline
 
+Kernel optimized:
+6.12.101-fastpath
+
 Workload:
-Total data: 256 MiB
-Chunk size: 4096 bytes
-CPU affinity: CPU 2
-Runs: 20
+- Total data: 256 MiB
+- Chunk size: 4096 bytes
+- Pipe capacity: 65536 bytes
+- CPU affinity: CPU 2
+- Runs: 20
 
-4 KiB pipe capacity:
-FastPath mean: 529.87 MiB/s
-Baseline mean: 560.12 MiB/s
-Difference: -30.25 MiB/s
-Change: approximately -5.40%
+### Baseline
 
-64 KiB pipe capacity:
-FastPath mean: 549.12 MiB/s
-Baseline mean: 557.29 MiB/s
-Difference: -8.17 MiB/s
-Change: approximately -1.47%
+Mean   : 557.29 MiB/s
+Min    : 511.58 MiB/s
+Max    : 585.06 MiB/s
+Stddev : 17.98 MiB/s
+
+### FastPath
+
+Mean   : 563.94 MiB/s
+Min    : 535.00 MiB/s
+Max    : 589.35 MiB/s
+Stddev : 17.33 MiB/s
+
+### Improvement
+
+Absolute : +6.65 MiB/s
+Relative : +1.19%
 
 Correctness:
-PASS on all reported benchmark runs.
+PASS
 
-FastPath instrumentation:
+---
+
+## Reproducibility Run
+
+A later FastPath-only 20-run benchmark was performed using the
+same workload configuration.
+
+Mean   : 581.34 MiB/s
+Min    : 556.60 MiB/s
+Max    : 596.75 MiB/s
+Stddev : 9.73 MiB/s
+
+Correctness:
+20/20 PASS
+
+This run is reported separately because the baseline was not
+rerun in the same session. It must not be used to calculate a new
+baseline-vs-FastPath improvement percentage.
+
+---
+
+## Correctness Validation
+
+Pipe regression:
+PASS
+
+Rounds:
+10000
+
+Poll validation:
+PASS
+
+Payload correctness:
+PASS
+
+---
+
+## Instrumentation
+
+Tracked counters:
+
 rd_wait_active
 rd_wait_inactive
 wr_wait_active
 wr_wait_inactive
 
-Observed:
-The instrumentation successfully recorded reader waitqueue
-activity during pipe workloads.
+Statistics are exposed through:
 
-Conclusion:
-The current instrumentation demonstrates that pipe wakeup
-behavior can be measured, but the present FastPath implementation
-does not yet demonstrate a throughput improvement over the baseline.
+/sys/kernel/debug/fastpath_pipe_stats

@@ -1,0 +1,7 @@
+
+===== SUMMARY =====
+Runs   : 20
+Mean   : 581.34 MiB/s
+Min    : 556.60 MiB/s
+Max    : 596.75 MiB/s
+Stddev : 9.73 MiB/s
