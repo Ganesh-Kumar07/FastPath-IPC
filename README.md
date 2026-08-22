@@ -17,7 +17,6 @@ the Linux kernel pipe write path, reader wait-queue detection,
 instrumentation counters, DebugFS visibility, and the benchmark and
 validation framework.
 
-![FastPath IPC Architecture](docs/fastpath-architecture.png)
 
 The optimization is implemented in:
 
