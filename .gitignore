@@ -21,3 +21,9 @@ perf.data.old
 
 # OS files
 .DS_Store
+
+# Linux kernel build artifacts
+*.ko
+vmlinux
+vmlinux.o
+.tmp_vmlinux*
