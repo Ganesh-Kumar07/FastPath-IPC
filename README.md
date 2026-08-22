@@ -154,10 +154,10 @@ using the same workload configuration.
 
 Result:
 
-    Mean       : 581.34 MiB/s
-    Minimum    : 556.60 MiB/s
-    Maximum    : 596.75 MiB/s
-    Stddev     : 9.73 MiB/s
+    Mean       : 583.94 MiB/s
+    Minimum    : 571.47 MiB/s
+    Maximum    : 611.50 MiB/s
+    Stddev     : 8.64 MiB/s
     Correctness: 20/20 PASS
 
 Because the baseline was not rerun in the same session, this
