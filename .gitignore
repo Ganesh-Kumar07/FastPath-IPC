@@ -27,3 +27,7 @@ perf.data.old
 vmlinux
 vmlinux.o
 .tmp_vmlinux*
+
+# Debian Linux source archives
+*.orig.tar.xz
+*.debian.tar.xz
