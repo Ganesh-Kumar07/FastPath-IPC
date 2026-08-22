@@ -1,5 +1,5 @@
---- /tmp/linux-pristine/linux-6.12.101/fs/pipe.c	2026-08-03 14:47:38.000000000 +0530
-+++ linux-6.12.101/fs/pipe.c	2026-08-21 07:56:55.719823258 +0530
+--- a/linux-6.12.101/fs/pipe.c	2026-08-03 14:47:38.000000000 +0530
++++ b/linux-6.12.101/fs/pipe.c	2026-08-21 07:56:55.719823258 +0530
 @@ -26,6 +26,9 @@
  #include <linux/memcontrol.h>
  #include <linux/watch_queue.h>
